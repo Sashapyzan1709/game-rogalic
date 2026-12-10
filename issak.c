@@ -22,15 +22,9 @@ void draw_person(char map[H][W], Player p){
     }
 }
 
-
-int main(void){
-    Player p = {W/2, H/2};
-    char map[H][W];
+void draw_map(char map[H][W], Player p){
 
     int x, y; /* Счётчик */
-    int c;
-    int dx, dy;
-    int nx, ny;
 
     for (y = 0; y < H; y++)
         for(x = 0; x < W; x++){
@@ -41,12 +35,24 @@ int main(void){
 
     }
 
+}
+
+int main(void){
+    Player p = {W/2, H/2};
+    char map[H][W];
+
+    int c;
+    int dx, dy;
+    int nx, ny;
+
     while(((c = getchar()) != EOF)){
         dx = dy = 0;
         if (c == 'q')
             break;
 
+        draw_map(map, p);
         draw_person(map, p);
+
         switch (c) {
             case 'w' : dy = -1;
                 break;
